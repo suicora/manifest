@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Suicora local manifest. Use with: repo init -u https://android.googlesource.com/platform/manifest -b android-17.0.0_r1 with depth 1
+     then copy this file to .repo/local_manifests/suicora.xml and run repo sync. See README.md. -->
+<manifest>
+  <remote name="suicora" fetch="https://github.com/suicora" />
+  <remote name="clo-la" fetch="https://git.codelinaro.org/clo/la" />
+  <remote name="evox" fetch="https://github.com/Evolution-X" />
+
+  <!-- AOSP projects carrying Suicora patches: replaced by our branch suicora-17 (base android-17.0.0_r1 imported as one commit + patches) -->
+  <remove-project name="platform/build/release" />
+  <remove-project name="platform/frameworks/base" />
+  <remove-project name="platform/frameworks/native" />
+  <remove-project name="platform/hardware/interfaces" />
+  <remove-project name="platform/packages/apps/Launcher3" />
+  <remove-project name="platform/packages/apps/Messaging" />
+  <remove-project name="platform/packages/apps/Provision" />
+  <remove-project name="platform/packages/apps/Settings" />
+  <remove-project name="platform/packages/modules/Bluetooth" />
+  <remove-project name="platform/packages/services/Telephony" />
+
+  <project name="platform_build_release" path="build/release" remote="suicora" revision="suicora-17" />
+  <project name="platform_frameworks_base" path="frameworks/base" remote="suicora" revision="suicora-17" />
+  <project name="platform_frameworks_native" path="frameworks/native" remote="suicora" revision="suicora-17" />
+  <project name="platform_hardware_interfaces" path="hardware/interfaces" remote="suicora" revision="suicora-17" />
+  <project name="platform_packages_apps_Launcher3" path="packages/apps/Launcher3" remote="suicora" revision="suicora-17" />
+  <project name="platform_packages_apps_Messaging" path="packages/apps/Messaging" remote="suicora" revision="suicora-17" />
+  <project name="platform_packages_apps_Provision" path="packages/apps/Provision" remote="suicora" revision="suicora-17" />
+  <project name="platform_packages_apps_Settings" path="packages/apps/Settings" remote="suicora" revision="suicora-17" />
+  <project name="platform_packages_modules_Bluetooth" path="packages/modules/Bluetooth" remote="suicora" revision="suicora-17" />
+  <project name="platform_packages_services_Telephony" path="packages/services/Telephony" remote="suicora" revision="suicora-17" />
+
+  <!-- Qualcomm interface/policy components (CLO). Only the first one is patched (suicora-17); the other three are pinned upstream commits. -->
+  <project name="platform_vendor_qcom-opensource_interfaces" path="vendor/qcom/opensource/interfaces" remote="suicora" revision="suicora-17" />
+  <project name="platform/vendor/codeaurora/telephony" path="vendor/codeaurora/commonsys/telephony" remote="clo-la" revision="7c646f8194d7915073701168b7c0ffd559f32773" upstream="refs/heads/atel-sys.lnx.17.0.r2-rel" clone-depth="1" />
+  <project name="device/qcom/sepolicy" path="device/qcom/sepolicy" remote="clo-la" revision="e4732e532ed97ed8220b1e19f8933c0c68e00949" upstream="refs/heads/sepolicy-sysintf.lnx.17.0.r3-rel" clone-depth="1" />
+  <project name="platform/vendor/qcom-opensource/core-utils" path="vendor/qcom/opensource/core-utils" remote="clo-la" revision="444d980c8b2cf38fd04c2b76d138e6c5d2e3f454" upstream="refs/heads/android-core-sysintf.lnx.17.0.r3-rel" clone-depth="1" />
+
+  <!-- Device tree -->
+  <project name="android_device_xiaomi_marble" path="device/xiaomi/marble" remote="suicora" revision="main" />
+
+  <!-- Google services, pinned (Git LFS: needs git-lfs; check Phonesky.apk is >50 MB after sync) -->
+  <project name="vendor_gms" path="vendor/gms" remote="evox" revision="1a649b7d69e8061f5a9e8fd19347543e58c5b49a" upstream="cnb" />
+</manifest>
